@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone House | Nuevos, De Exhibición y Usados Certificados</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            apple: {
+              bg: '#FFFFFF',
+              surface: '#F5F5F7',
+              surfaceHover: '#EBEBEF',
+              dark: '#1D1D1F',
+              muted: '#6E6E73',
+              blue: '#0071E3',
+              blueHover: '#0077ED',
+              whatsapp: '#25D366',
+              whatsappHover: '#20BD5A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1D1D1F;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar for clean horizontal carousels */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth transitions */
+    .tab-indicator {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Custom subtle shadows matching Apple Store aesthetic */
+    .apple-card {
+      background-color: #F5F5F7;
+      border-radius: 22px;
+      transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.28s ease, background-color 0.2s ease;
+    }
+    .apple-card:hover {
+      transform: translateY(-4px);
+      background-color: #EFEFF2;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Modal Backdrop animation */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-backdrop {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    .modal-panel {
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom checkbox styling */
+    input[type="checkbox"] {
+      accent-color: #0071E3;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1D1D1F]">
+
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('inicio')" class="flex items-center gap-2 text-left focus:outline-none group">
+          <span class="text-xl sm:text-[22px] font-bold tracking-tight text-[#1D1D1F] group-hover:opacity-80 transition">
+            iPhone House
+          </span>
+        </button>
+
+        <!-- Center Navigation Links (Desktop) -->
+        <nav class="hidden md:flex items-center space-x-8 h-full" id="desktop-nav">
+          <button onclick="navigateTo('inicio')" data-tab="inicio" class="nav-link relative h-full flex items-center text-sm font-medium text-[#1D1D1F] transition">
+            Inicio
+            <span class="nav-underline absolute bottom-0 left-0 right-0 h-[2px] bg-[#0071E3] rounded-full"></span>
+          </button>
+          <button onclick="navigateTo('usado')" data-tab="usado" class="nav-link relative h-full flex items-center text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">
+            Usados
+            <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2px] bg-[#0071E3] rounded-full"></span>
+          </button>
+          <button onclick="navigateTo('exhibicion')" data-tab="exhibicion" class="nav-link relative h-full flex items-center text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">
+            De exhibición
+            <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2px] bg-[#0071E3] rounded-full"></span>
+          </button>
+          <button onclick="navigateTo('nuevo')" data-tab="nuevo" class="nav-link relative h-full flex items-center text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">
+            Nuevos
+            <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2px] bg-[#0071E3] rounded-full"></span>
+          </button>
+          <button onclick="navigateTo('todos')" data-tab="todos" class="nav-link relative h-full flex items-center text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">
+            Catálogo Completo
+            <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2px] bg-[#0071E3] rounded-full"></span>
+          </button>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Search Toggle Button -->
+          <button onclick="toggleSearchBar()" aria-label="Buscar iPhone" class="p-2 rounded-full text-[#1D1D1F] hover:bg-[#F5F5F7] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+            </svg>
+          </button>
+
+          <!-- Cart / Saved Quotes Button -->
+          <button onclick="openSavedCartModal()" aria-label="Mis reservas" class="relative p-2 rounded-full text-[#1D1D1F] hover:bg-[#F5F5F7] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"></path>
+              <path stroke-linecap="round" d="M9 7V5a3 3 0 016 0v2"></path>
+            </svg>
+            <span id="cart-badge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-[#0071E3] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- WhatsApp Pill Button (Matches reference screenshots) -->
+          <a href="https://wa.me/573001234567?text=Hola%20iPhone%20House,%20quiero%20asesor%C3%ADa%20sobre%20un%20iPhone" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#25D366]/60 bg-white hover:bg-[#25D366]/10 text-[#1D1D1F] text-xs sm:text-sm font-medium transition shadow-xs">
+            <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.332 4.988L2 22l5.184-1.359a9.927 9.927 0 004.847 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.822 14.267c-.246.693-1.43 1.326-1.979 1.408-.506.076-1.147.108-1.852-.116-.428-.136-.978-.318-1.682-.622-2.961-1.278-4.894-4.261-5.042-4.458-.148-.197-1.205-1.603-1.205-3.058 0-1.455.762-2.171 1.033-2.467.271-.296.591-.37.788-.37.197 0 .394.002.567.01.182.009.426-.069.666.508.246.591.837 2.046.911 2.194.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.468.123.641-.074.173-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.725.813 2.021.961.296.148.493.222.567.345.074.123.074.715-.172 1.408z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Strip -->
+      <div class="flex md:hidden items-center justify-between border-t border-gray-100 py-2 overflow-x-auto no-scrollbar gap-2">
+        <button onclick="navigateTo('inicio')" data-tab="inicio" class="mobile-nav-link px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0071E3] text-white whitespace-nowrap">Inicio</button>
+        <button onclick="navigateTo('usado')" data-tab="usado" class="mobile-nav-link px-3 py-1.5 rounded-full text-xs font-medium bg-[#F5F5F7] text-[#1D1D1F] whitespace-nowrap">Usados</button>
+        <button onclick="navigateTo('exhibicion')" data-tab="exhibicion" class="mobile-nav-link px-3 py-1.5 rounded-full text-xs font-medium bg-[#F5F5F7] text-[#1D1D1F] whitespace-nowrap">De exhibición</button>
+        <button onclick="navigateTo('nuevo')" data-tab="nuevo" class="mobile-nav-link px-3 py-1.5 rounded-full text-xs font-medium bg-[#F5F5F7] text-[#1D1D1F] whitespace-nowrap">Nuevos</button>
+        <button onclick="navigateTo('todos')" data-tab="todos" class="mobile-nav-link px-3 py-1.5 rounded-full text-xs font-medium bg-[#F5F5F7] text-[#1D1D1F] whitespace-nowrap">Todos</button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div id="search-bar-container" class="hidden border-t border-gray-100 bg-white px-4 py-3">
+      <div class="max-w-3xl mx-auto flex items-center gap-3">
+        <svg class="w-5 h-5 text-[#6E6E73]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="global-search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="Buscar por modelo (ej. iPhone 15 Pro, iPhone 18 Pro Max, 256 GB)..."
+               class="w-full text-sm text-[#1D1D1F] placeholder-[#6E6E73] focus:outline-none" />
+        <button onclick="toggleSearchBar()" class="text-xs text-[#6E6E73] hover:text-[#1D1D1F] font-medium">Cerrar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+
+    <!-- ============================================================== -->
+    <!-- VIEW 1: INICIO (HOME)                                          -->
+    <!-- ============================================================== -->
+    <section id="view-inicio" class="pt-5 sm:pt-7 space-y-10 sm:space-y-12">
+
+      <!-- HERO BANNER (Inspired by screenshot 1) -->
+      <div class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F4F5F7] via-[#ECEEF2] to-[#E2E5EB] border border-gray-200/60">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[380px] sm:min-h-[430px] px-6 sm:px-12 lg:px-16 py-10 lg:py-0">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 z-10 space-y-5 text-left">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 backdrop-blur-xs text-xs font-semibold text-[#0071E3] shadow-2xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
+              Serie iPhone 11 hasta iPhone 18 Pro Max
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-[#1D1D1F] leading-[1.08]">
+              Tu próximo<br />iPhone está aquí.
+            </h1>
+            <p class="text-base sm:text-xl text-[#424245] font-normal max-w-md leading-relaxed">
+              Usados, de exhibición y nuevos, revisados y listos para ti. Hasta <strong class="font-semibold text-[#1D1D1F]">12% OFF</strong> pagando con tarjeta.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="navigateTo('usado')" class="px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm sm:text-base font-medium transition shadow-sm cursor-pointer">
+                Ver usados
+              </button>
+              <button onclick="navigateTo('exhibicion')" class="px-6 py-3 rounded-full bg-white hover:bg-gray-50 text-[#0071E3] border border-[#0071E3]/30 text-sm sm:text-base font-medium transition cursor-pointer">
+                Ver de exhibición
+              </button>
+              <button onclick="navigateTo('nuevo')" class="px-5 py-3 rounded-full text-[#1D1D1F] hover:bg-white/60 text-sm font-medium transition cursor-pointer">
+                Nuevos sellados →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Visual: Trio of Titanium Pro Max iPhones (Custom High-Detail SVG/CSS Composition) -->
+          <div class="lg:col-span-6 relative flex justify-center lg:justify-end items-end mt-8 lg:mt-0 h-[270px] sm:h-[340px] lg:h-[410px]">
+            <div class="relative w-full max-w-[460px] h-full flex items-end justify-center select-none">
+              <!-- Back Left Phone (Natural Titanium) -->
+              <div class="w-[140px] sm:w-[175px] h-[250px] sm:h-[315px] rounded-t-[32px] bg-gradient-to-b from-[#D6D3CD] via-[#BEB9B0] to-[#9E9990] p-[5px] shadow-2xl transform -translate-x-16 sm:-translate-x-24 translate-y-4 border border-white/50">
+                <div class="w-full h-full rounded-t-[27px] bg-gradient-to-br from-[#CBC7C0] to-[#A6A198] p-3 relative">
+                  <!-- Pro Camera Island -->
+                  <div class="w-[74px] sm:w-[92px] h-[78px] sm:h-[96px] rounded-[20px] bg-[#B8B3AA]/90 border border-white/40 shadow-inner p-1.5 grid grid-cols-2 gap-1">
+                    <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#1C1C1E] ring-2 ring-[#D5D1C8] flex items-center justify-center"><div class="w-3 h-3 rounded-full bg-[#1E3A5F]"></div></div>
+                    <div class="w-4 h-4 rounded-full bg-[#1C1C1E] self-start justify-self-end mt-1 mr-1"></div>
+                    <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#1C1C1E] ring-2 ring-[#D5D1C8] flex items-center justify-center -mt-1"><div class="w-3 h-3 rounded-full bg-[#243B55]"></div></div>
+                    <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#1C1C1E] ring-2 ring-[#D5D1C8] flex items-center justify-center -mt-4"><div class="w-3 h-3 rounded-full bg-[#192F4A]"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Center Phone (Space Black Titanium) -->
+              <div class="w-[150px] sm:w-[185px] h-[270px] sm:h-[345px] rounded-t-[34px] bg-gradient-to-b from-[#54565B] via-[#343538] to-[#1F2022] p-[5px] shadow-2xl z-10 transform translate-y-2 border border-white/25">
+                <div class="w-full h-full rounded-t-[29px] bg-gradient-to-br from-[#3C3D42] to-[#232427] p-3.5 relative">
+                  <div class="w-[78px] sm:w-[96px] h-[82px] sm:h-[100px] rounded-[22px] bg-[#2B2C30] border border-white/15 shadow-lg p-1.5 grid grid-cols-2 gap-1">
+                    <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#111] ring-2 ring-[#5A5C62] flex items-center justify-center"><div class="w-3 h-3 rounded-full bg-[#1D3557]"></div></div>
+                    <div class="w-3.5 h-3.5 rounded-full bg-[#F3E5AB]/80 self-start justify-self-end mt-1 mr-1"></div>
+                    <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#111] ring-2 ring-[#5A5C62] flex items-center justify-center -mt-1"><div class="w-3 h-3 rounded-full bg-[#2A4365]"></div></div>
+                    <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#111] ring-2 ring-[#5A5C62] flex items-center justify-center -mt-4"><div class="w-3 h-3 rounded-full bg-[#1A365D]"></div></div>
+                  </div>
+                  <!-- Subtle Apple emblem silhouette -->
+                  <div class="absolute bottom-14 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white/20" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Front Right Phone (White / Silver Titanium) -->
+              <div class="w-[155px] sm:w-[192px] h-[285px] sm:h-[365px] rounded-t-[36px] bg-gradient-to-b from-[#FFFFFF] via-[#EAECEF] to-[#CFD3D9] p-[5px] shadow-2xl z-20 transform translate-x-16 sm:translate-x-24 translate-y-1 border border-white">
+                <div class="w-full h-full rounded-t-[31px] bg-gradient-to-br from-[#F7F8FA] to-[#DFE2E7] p-4 relative">
+                  <div class="w-[82px] sm:w-[102px] h-[86px] sm:h-[106px] rounded-[24px] bg-white/90 border border-gray-200 shadow-md p-2 grid grid-cols-2 gap-1">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1C1C1E] ring-2 ring-gray-300 flex items-center justify-center"><div class="w-3.5 h-3.5 rounded-full bg-[#1E40AF]"></div></div>
+                    <div class="w-4 h-4 rounded-full bg-[#FEF3C7] border border-gray-300 self-start justify-self-end mt-1 mr-1"></div>
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1C1C1E] ring-2 ring-gray-300 flex items-center justify-center -mt-1"><div class="w-3.5 h-3.5 rounded-full bg-[#1D4ED8]"></div></div>
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1C1C1E] ring-2 ring-gray-300 flex items-center justify-center -mt-4"><div class="w-3.5 h-3.5 rounded-full bg-[#1E3A8A]"></div></div>
+                  </div>
+                  <div class="absolute bottom-16 left-1/2 -translate-x-1/2 w-9 h-9 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-gray-400/50" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRUST / BENEFITS BAR (4 Pillars from reference) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 bg-[#F5F5F7] rounded-[20px] divide-y lg:divide-y-0 lg:divide-x divide-gray-200/80 border border-gray-200/50">
+        <div class="flex items-center justify-center gap-3 py-4 px-4">
+          <div class="w-9 h-9 rounded-full bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-[#1D1D1F]">Equipos revisados</p>
+            <p class="text-[11px] text-[#6E6E73] hidden sm:block">Certificación de 45 puntos</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 py-4 px-4">
+          <div class="w-9 h-9 rounded-full bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-[#1D1D1F]">Garantía</p>
+            <p class="text-[11px] text-[#6E6E73] hidden sm:block">Hasta 12 meses directa</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 py-4 px-4">
+          <div class="w-9 h-9 rounded-full bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-[#1D1D1F]">Envíos a Colombia</p>
+            <p class="text-[11px] text-[#6E6E73] hidden sm:block">Asegurados 24-48h</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 py-4 px-4">
+          <div class="w-9 h-9 rounded-full bg-[#25D366]/15 text-[#1DA851] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-[#1D1D1F]">Asesoría por WhatsApp</p>
+            <p class="text-[11px] text-[#6E6E73] hidden sm:block">Atención personalizada</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SPECIAL OFFERS CAROUSEL ==================== -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">Ofertas especiales de la semana</h2>
+            <p class="text-xs sm:text-sm text-[#6E6E73]">Aprovecha descuentos exclusivos pagando con tarjeta de crédito o débito</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="prevOfferSlide()" aria-label="Oferta anterior" class="w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] flex items-center justify-center text-[#1D1D1F] transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button onclick="nextOfferSlide()" aria-label="Siguiente oferta" class="w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] flex items-center justify-center text-[#1D1D1F] transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Carousel Viewport -->
+        <div class="relative overflow-hidden rounded-[24px]">
+          <div id="offers-track" class="flex transition-transform duration-500 ease-out">
+            <!-- Slide 1 -->
+            <div class="w-full shrink-0 bg-gradient-to-r from-[#1D1D1F] via-[#2C2C2E] to-[#1D1D1F] text-white p-6 sm:p-10 rounded-[24px] flex flex-col md:flex-row items-center justify-between gap-6">
+              <div class="space-y-3 max-w-xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#0071E3] text-white text-xs font-semibold tracking-wide">
+                  OFERTA LANZAMIENTO • 12% OFF CON TARJETA
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">iPhone 18 Pro Max (256 GB)</h3>
+                <p class="text-sm sm:text-base text-gray-300">
+                  Llévatelo nuevo o de exhibición con bono de descuento inmediato pagando con tarjetas Visa, Mastercard o Amex + Cargador MagSafe de regalo.
+                </p>
+                <div class="flex flex-wrap items-baseline gap-3 pt-1">
+                  <span class="text-2xl sm:text-3xl font-bold text-white">$6.590.000</span>
+                  <span class="text-sm text-gray-400 line-through">$7.490.000</span>
+                  <span class="text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-full">Ahorras $900.000</span>
+                </div>
+                <div class="pt-2">
+                  <button onclick="openProductById('ip18pm-new')" class="px-5 py-2.5 rounded-full bg-white text-[#1D1D1F] hover:bg-gray-100 text-sm font-semibold transition cursor-pointer">
+                    Ver oferta y reservar
+                  </button>
+                </div>
+              </div>
+              <div class="shrink-0" id="offer-graphic-1"></div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="w-full shrink-0 bg-gradient-to-r from-[#EBF3FC] via-[#DCEBFA] to-[#D2E4F8] text-[#1D1D1F] p-6 sm:p-10 rounded-[24px] flex flex-col md:flex-row items-center justify-between gap-6 border border-[#0071E3]/15">
+              <div class="space-y-3 max-w-xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#0071E3] text-white text-xs font-semibold tracking-wide">
+                  DE EXHIBICIÓN CERTIFICADO • 100% BATERÍA
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">iPhone 16 Pro Max Titanio Desierto</h3>
+                <p class="text-sm sm:text-base text-[#424245]">
+                  Equipo de vitrina Apple con apenas 18 ciclos de carga y estética impecable 10/10. Paga con tarjeta hasta en 12 cuotas sin interés.
+                </p>
+                <div class="flex flex-wrap items-baseline gap-3 pt-1">
+                  <span class="text-2xl sm:text-3xl font-bold text-[#0071E3]">$4.491.000</span>
+                  <span class="text-sm text-[#6E6E73] line-through">$4.990.000</span>
+                  <span class="text-xs font-semibold text-[#0071E3] bg-white px-2.5 py-1 rounded-full">10% OFF Tarjeta</span>
+                </div>
+                <div class="pt-2">
+                  <button onclick="openProductById('ip16pm-exh')" class="px-5 py-2.5 rounded-full bg-[#0071E3] text-white hover:bg-[#0077ED] text-sm font-semibold transition cursor-pointer">
+                    Ver ciclos y detalles
+                  </button>
+                </div>
+              </div>
+              <div class="shrink-0" id="offer-graphic-2"></div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="w-full shrink-0 bg-gradient-to-r from-[#F5F5F7] via-[#ECECEF] to-[#E5E5EA] text-[#1D1D1F] p-6 sm:p-10 rounded-[24px] flex flex-col md:flex-row items-center justify-between gap-6 border border-gray-200">
+              <div class="space-y-3 max-w-xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#1D1D1F] text-white text-xs font-semibold tracking-wide">
+                  MEJOR PRECIO / CALIDAD • USADO GRADO A
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">iPhone 14 Pro & iPhone 15 Usados</h3>
+                <p class="text-sm sm:text-base text-[#424245]">
+                  Batería original verificada superior al 88%, ciclos auditados y 6 meses de garantía directa. Recibimos tu iPhone anterior en parte de pago.
+                </p>
+                <div class="flex flex-wrap items-baseline gap-3 pt-1">
+                  <span class="text-2xl sm:text-3xl font-bold text-[#1D1D1F]">Desde $2.241.000</span>
+                  <span class="text-sm text-[#6E6E73] line-through">$2.490.000</span>
+                  <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">10% OFF pagando con tarjeta</span>
+                </div>
+                <div class="pt-2">
+                  <button onclick="navigateTo('usado')" class="px-5 py-2.5 rounded-full bg-[#0071E3] text-white hover:bg-[#0077ED] text-sm font-semibold transition cursor-pointer">
+                    Explorar usados certificados
+                  </button>
+                </div>
+              </div>
+              <div class="shrink-0" id="offer-graphic-3"></div>
+            </div>
+          </div>
+
+          <!-- Carousel Dots -->
+          <div class="flex justify-center gap-2 mt-4" id="offer-dots">
+            <button onclick="goToOfferSlide(0)" class="offer-dot w-6 h-2 rounded-full bg-[#0071E3] transition-all"></button>
+            <button onclick="goToOfferSlide(1)" class="offer-dot w-2 h-2 rounded-full bg-gray-300 transition-all"></button>
+            <button onclick="goToOfferSlide(2)" class="offer-dot w-2 h-2 rounded-full bg-gray-300 transition-all"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== "NUESTROS IPHONES" LINEUP CAROUSEL (11 to 18 Pro Max) ==================== -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">Nuestros iPhones</h2>
+          <button onclick="navigateTo('todos')" class="inline-flex items-center gap-1 text-sm font-medium text-[#0071E3] hover:underline cursor-pointer">
+            <span>Ver todos</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="relative group">
+          <!-- Left Scroll Arrow -->
+          <button onclick="scrollLineup(-320)" aria-label="Desplazar izquierda"
+                  class="hidden sm:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-gray-200 items-center justify-center text-[#1D1D1F] hover:scale-105 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <!-- Lineup Cards Container (iPhone 11 to iPhone 18 Pro Max) -->
+          <div id="lineup-carousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth py-2 px-1">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Right Scroll Arrow -->
+          <button onclick="scrollLineup(320)" aria-label="Desplazar derecha"
+                  class="hidden sm:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-gray-200 items-center justify-center text-[#1D1D1F] hover:scale-105 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== FEATURED INVENTORY PREVIEW ON HOME ==================== -->
+      <div class="space-y-5 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">Disponibles para entrega inmediata</h2>
+            <p class="text-xs sm:text-sm text-[#6E6E73]">Haz clic en cualquier equipo para ver su ficha técnica, estado de batería, ciclos y reservar.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="navigateTo('usado')" class="px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-gray-200 text-xs font-medium transition">Usados</button>
+            <button onclick="navigateTo('exhibicion')" class="px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-gray-200 text-xs font-medium transition">De exhibición</button>
+            <button onclick="navigateTo('nuevo')" class="px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-gray-200 text-xs font-medium transition">Nuevos</button>
+          </div>
+        </div>
+
+        <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 2: CATALOG VIEW (USADOS / DE EXHIBICIÓN / NUEVOS / TODOS) -->
+    <!-- Matches screenshots 2 & 3 with Left Sidebar Filters & Grid      -->
+    <!-- ============================================================== -->
+    <section id="view-catalog" class="hidden pt-7 sm:pt-9">
+      <!-- Header & Sort Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-gray-100">
+        <div>
+          <h1 id="catalog-title" class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D1D1F]">iPhone usados</h1>
+          <p id="catalog-subtitle" class="text-sm sm:text-base text-[#6E6E73] mt-1">Equipos revisados y en excelente estado.</p>
+        </div>
+
+        <div class="flex items-center gap-3 self-start sm:self-auto">
+          <span id="catalog-count" class="text-xs text-[#6E6E73] font-medium">0 equipos</span>
+          <div class="relative">
+            <select id="sort-select" onchange="renderCatalogGrid()"
+                    class="appearance-none bg-[#F5F5F7] hover:bg-[#EBEBEF] text-[#1D1D1F] text-xs sm:text-sm font-medium px-4 py-2.5 pr-9 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0071E3] cursor-pointer transition">
+              <option value="relevant">Más relevantes</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="battery-desc">Mayor salud de batería</option>
+            </select>
+            <svg class="w-4 h-4 text-[#6E6E73] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Filter Toggle -->
+      <div class="lg:hidden mt-4">
+        <button onclick="toggleMobileFilters()" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[#F5F5F7] text-sm font-semibold text-[#1D1D1F]">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+            Filtrar por modelo, capacidad o batería
+          </span>
+          <span id="mobile-filter-arrow">▼</span>
+        </button>
+      </div>
+
+      <!-- Sidebar + Grid Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 mt-6">
+
+        <!-- LEFT FILTER SIDEBAR (Exact aesthetic from screenshots 2 & 3) -->
+        <aside id="catalog-sidebar" class="hidden lg:block lg:col-span-3 space-y-3">
+          <div class="bg-[#F5F5F7] rounded-[20px] p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Filtros</span>
+              <button onclick="resetFilters()" class="text-xs font-medium text-[#0071E3] hover:underline cursor-pointer">Limpiar</button>
+            </div>
+
+            <!-- Filter Group 1: Modelo (iPhone 11 to 18 Pro Max) -->
+            <div class="border-t border-gray-200/80 pt-3">
+              <button onclick="toggleAccordion('acc-modelo')" class="w-full flex items-center justify-between text-sm font-semibold text-[#1D1D1F] py-1">
+                <span>Modelo</span>
+                <svg id="icon-acc-modelo" class="w-4 h-4 text-[#6E6E73] transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="acc-modelo" class="mt-2.5 space-y-2 max-h-64 overflow-y-auto pr-1">
+                <!-- Populated dynamically with iPhone 11 to iPhone 18 Pro Max -->
+              </div>
+            </div>
+
+            <!-- Filter Group 2: Almacenamiento -->
+            <div class="border-t border-gray-200/80 pt-3">
+              <button onclick="toggleAccordion('acc-storage')" class="w-full flex items-center justify-between text-sm font-semibold text-[#1D1D1F] py-1">
+                <span>Almacenamiento</span>
+                <svg id="icon-acc-storage" class="w-4 h-4 text-[#6E6E73] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="acc-storage" class="hidden mt-2.5 space-y-2">
+                <label class="flex items-center gap-2.5 text-sm text-[#424245] cursor-pointer hover:text-[#1D1D1F]">
+                  <input type="checkbox" value="128 GB" onchange="toggleFilterArray('storage', this.value)" class="filter-storage-cb" />
+                  <span>128 GB</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-[#424245] cursor-pointer hover:text-[#1D1D1F]">
+                  <input type="checkbox" value="256 GB" onchange="toggleFilterArray('storage', this.value)" class="filter-storage-cb" />
+                  <span>256 GB</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-[#424245] cursor-pointer hover:text-[#1D1D1F]">
+                  <input type="checkbox" value="512 GB" onchange="toggleFilterArray('storage', this.value)" class="filter-storage-cb" />
+                  <span>512 GB</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-[#424245] cursor-pointer hover:text-[#1D1D1F]">
+                  <input type="checkbox" value="1 TB" onchange="toggleFilterArray('storage', this.value)" class="filter-storage-cb" />
+                  <span>1 TB</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Filter Group 3: Salud de batería -->
+            <div class="border-t border-gray-200/80 pt-3">
+              <button onclick="toggleAccordion('acc-battery')" class="w-full flex items-center justify-between text-sm font-semibold text-[#1D1D1F] py-1">
+                <span>Salud de batería</span>
+                <svg id="icon-acc-battery" class="w-4 h-4 text-[#6E6E73] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="acc-battery" class="hidden mt-2.5 space-y-2">
+                <label class="flex items-center gap-2.5 text-sm text-[#424245] cursor-pointer hover:text-[#1D1D1F]">
+                  <input type="radio" name="batteryFilter" value="all" checked onchange="setBatteryFilter(this.value)" class="accent-[#0071E3]" />
+                  <span>Cualquier porcentaje</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-[#424245] cursor-pointer hover:text-[#1D1D1F]">
+                  <input type="radio" name="batteryFilter" value="100" onchange="setBatteryFilter(this.value)" class="accent-[#0071E3]" />
+                  <span>100% (Nuevo / Exhibición)</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-[#424245] cursor-pointer hover:text-[#1D1D1F]">
+                  <input type="radio" name="batteryFilter" value="90" onchange="setBatteryFilter(this.value)" class="accent-[#0071E3]" />
+                  <span>90% o superior</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-[#424245] cursor-pointer hover:text-[#1D1D1F]">
+                  <input type="radio" name="batteryFilter" value="85" onchange="setBatteryFilter(this.value)" class="accent-[#0071E3]" />
+                  <span>85% o superior</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Filter Group 4: Condición -->
+            <div class="border-t border-gray-200/80 pt-3">
+              <button onclick="toggleAccordion('acc-condition')" class="w-full flex items-center justify-between text-sm font-semibold text-[#1D1D1F] py-1">
+                <span>Condición</span>
+                <svg id="icon-acc-condition" class="w-4 h-4 text-[#6E6E73] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="acc-condition" class="hidden mt-2.5 space-y-2">
+                <button onclick="navigateTo('todos')" class="block text-left text-sm text-[#424245] hover:text-[#0071E3]">Todos los estados</button>
+                <button onclick="navigateTo('nuevo')" class="block text-left text-sm text-[#424245] hover:text-[#0071E3]">Nuevos (Sellados)</button>
+                <button onclick="navigateTo('exhibicion')" class="block text-left text-sm text-[#424245] hover:text-[#0071E3]">De exhibición</button>
+                <button onclick="navigateTo('usado')" class="block text-left text-sm text-[#424245] hover:text-[#0071E3]">Usados certificados</button>
+              </div>
+            </div>
+
+            <!-- Filter Group 5: Precio Máximo -->
+            <div class="border-t border-gray-200/80 pt-3">
+              <button onclick="toggleAccordion('acc-price')" class="w-full flex items-center justify-between text-sm font-semibold text-[#1D1D1F] py-1">
+                <span>Precio máximo</span>
+                <svg id="icon-acc-price" class="w-4 h-4 text-[#6E6E73] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="acc-price" class="hidden mt-2.5 space-y-2">
+                <input type="range" id="price-range-slider" min="1500000" max="8000000" step="250000" value="8000000"
+                       oninput="updatePriceRange(this.value)" class="w-full accent-[#0071E3] cursor-pointer" />
+                <div class="flex justify-between text-xs text-[#6E6E73]">
+                  <span>$1.5M</span>
+                  <span id="price-range-label" class="font-semibold text-[#1D1D1F]">Hasta $8.000.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT PRODUCT GRID -->
+        <div class="lg:col-span-9">
+          <div id="catalog-products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Empty State if no filters match -->
+          <div id="catalog-empty-state" class="hidden bg-[#F5F5F7] rounded-[24px] p-12 text-center space-y-3">
+            <p class="text-lg font-semibold text-[#1D1D1F]">No encontramos iPhones con esos filtros</p>
+            <p class="text-sm text-[#6E6E73]">Prueba seleccionando otro modelo o limpiando los filtros activos.</p>
+            <button onclick="resetFilters()" class="mt-2 px-5 py-2.5 rounded-full bg-[#0071E3] text-white text-sm font-medium hover:bg-[#0077ED] transition">
+              Ver todos los equipos
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#F5F5F7] border-t border-gray-200/80 text-[#6E6E73] text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="space-y-2">
+          <p class="text-base font-bold text-[#1D1D1F]">iPhone House</p>
+          <p class="leading-relaxed">Especialistas en iPhone nuevos, de exhibición y usados certificados desde el iPhone 11 hasta el iPhone 18 Pro Max. Envíos asegurados a toda Colombia.</p>
+        </div>
+        <div class="space-y-2">
+          <p class="font-semibold text-[#1D1D1F]">Categorías</p>
+          <ul class="space-y-1.5">
+            <li><button onclick="navigateTo('usado')" class="hover:text-[#1D1D1F]">iPhone Usados</button></li>
+            <li><button onclick="navigateTo('exhibicion')" class="hover:text-[#1D1D1F]">iPhone De Exhibición</button></li>
+            <li><button onclick="navigateTo('nuevo')" class="hover:text-[#1D1D1F]">iPhone Nuevos Sellados</button></li>
+            <li><button onclick="navigateTo('todos')" class="hover:text-[#1D1D1F]">Catálogo 11 al 18 Pro Max</button></li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <p class="font-semibold text-[#1D1D1F]">Medios de pago</p>
+          <ul class="space-y-1.5">
+            <li>Tarjetas Crédito/Débito (Hasta 12% OFF)</li>
+            <li>Transferencia Bancolombia / Nequi</li>
+            <li>Sistecrédito y Addi</li>
+            <li>Plan Retoma (Recibimos tu iPhone)</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <p class="font-semibold text-[#1D1D1F]">Atención al cliente</p>
+          <p>Lunes a Sábado: 9:00 AM - 7:00 PM</p>
+          <p>Bucaramanga • Bogotá • Medellín • Cali</p>
+          <p class="text-[#1D1D1F] font-medium pt-1">WhatsApp: +57 300 123 4567</p>
+        </div>
+      </div>
+      <div class="border-t border-gray-200 pt-5 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <p>© 2026 iPhone House Colombia. Todos los derechos reservados.</p>
+        <p>Todos los equipos usados y de exhibición incluyen reporte de ciclos y salud real de batería.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================================================================== -->
+  <!-- PRODUCT DETAIL + CUSTOMER ORDER FORM MODAL                           -->
+  <!-- ==================================================================== -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-xs modal-backdrop">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-[28px] shadow-2xl modal-panel">
+      <!-- Close Button -->
+      <button onclick="closeProductModal()" aria-label="Cerrar ventana"
+              class="sticky top-4 float-right mr-4 mt-4 z-30 w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-gray-200 flex items-center justify-center text-[#1D1D1F] transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Modal Dynamic Body -->
+      <div id="product-modal-body" class="p-5 sm:p-8 lg:p-10 clear-both">
+        <!-- Populated dynamically when a user selects an iPhone -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- SAVED QUOTES / RESERVATIONS DRAWER MODAL                             -->
+  <!-- ==================================================================== -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs modal-backdrop">
+    <div class="relative w-full max-w-lg bg-white rounded-[26px] shadow-2xl p-6 sm:p-8 modal-panel">
+      <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+        <h3 class="text-xl font-bold text-[#1D1D1F]">Mis solicitudes y reservas</h3>
+        <button onclick="closeSavedCartModal()" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-gray-200 flex items-center justify-center text-[#1D1D1F]">✕</button>
+      </div>
+      <div id="cart-items-container" class="py-4 space-y-3 max-h-80 overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="pt-4 border-t border-gray-100 flex justify-end">
+        <button onclick="closeSavedCartModal()" class="px-5 py-2.5 rounded-full bg-[#0071E3] text-white text-sm font-medium hover:bg-[#0077ED] transition">Seguir explorando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE INVENTORY DATABASE (iPhone 11 through iPhone 18 Pro Max)
+    // =========================================================================
+    const IPHONE_MODELS_ORDER = [
+      'iPhone 11',
+      'iPhone 12',
+      'iPhone 13',
+      'iPhone 14',
+      'iPhone 14 Pro',
+      'iPhone 15',
+      'iPhone 15 Pro Max',
+      'iPhone 16',
+      'iPhone 16 Pro Max',
+      'iPhone 17',
+      'iPhone 17 Pro Max',
+      'iPhone 18 Pro Max'
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'ip11-used',
+        model: 'iPhone 11',
+        family: 'iPhone 11',
+        condition: 'usado', // 'usado' | 'exhibicion' | 'nuevo'
+        conditionLabel: 'Usado',
+        defaultStorage: '128 GB',
+        storages: { '64 GB': 1350000, '128 GB': 1550000 },
+        cardDiscountPercent: 10,
+        colors: [
+          { name: 'Blanco', hex: '#F5F5F0', wallpaper: ['#A8D5E5', '#F9C5D1', '#FDE4CF'] },
+          { name: 'Negro', hex: '#232325', wallpaper: ['#2C3E50', '#4CA1AF', '#1A1A2E'] },
+          { name: 'Morado', hex: '#D1C4E9', wallpaper: ['#B39DDB', '#F48FB1', '#90CAF9'] }
+        ],
+        batteryHealth: 86,
+        chargeCycles: 485,
+        aestheticGrade: 'Grado A (Excelente estado, micro-marcas casi imperceptibles)',
+        warranty: '6 meses de garantía directa iPhone House',
+        specs: {
+          display: '6.1" Liquid Retina HD LCD',
+          chip: 'Chip A13 Bionic con Neural Engine',
+          camera: 'Sistema dual de 12 MP (Gran angular y Ultra gran angular)',
+          extras: 'Face ID, resistencia IP68, carga rápida 18W'
+        }
+      },
+      {
+        id: 'ip12-used',
+        model: 'iPhone 12',
+        family: 'iPhone 12',
+        condition: 'usado',
+        conditionLabel: 'Usado',
+        defaultStorage: '128 GB',
+        storages: { '128 GB': 1890000, '256 GB': 2150000 },
+        cardDiscountPercent: 10,
+        colors: [
+          { name: 'Azul Pacífico', hex: '#1E4D7B', wallpaper: ['#0F2027', '#203A43', '#2C5364'] },
+          { name: 'Blanco', hex: '#F9F9F9', wallpaper: ['#E0EAFC', '#CFDEF3', '#90CAF9'] },
+          { name: 'Negro', hex: '#1D1D1F', wallpaper: ['#141E30', '#243B55', '#000000'] }
+        ],
+        batteryHealth: 88,
+        chargeCycles: 412,
+        aestheticGrade: 'Grado A+ (Sin rayones en pantalla ni bordes)',
+        warranty: '6 meses de garantía directa iPhone House',
+        specs: {
+          display: '6.1" Super Retina XDR OLED',
+          chip: 'Chip A14 Bionic (5G)',
+          camera: 'Sistema dual de 12 MP con Modo Noche en todas las cámaras',
+          extras: 'Ceramic Shield, compatible con accesorios MagSafe'
+        }
+      },
+      {
+        id: 'ip13-exh',
+        model: 'iPhone 13',
+        family: 'iPhone 13',
+        condition: 'exhibicion',
+        conditionLabel: 'De exhibición',
+        defaultStorage: '128 GB',
+        storages: { '128 GB': 2390000, '256 GB': 2690000 },
+        cardDiscountPercent: 10,
+        colors: [
+          { name: 'Azul Medianoche', hex: '#276787', wallpaper: ['#1A2980', '#26D0CE', '#FF512F'] },
+          { name: 'Blanco Estelar', hex: '#FAF7F2', wallpaper: ['#FF9A9E', '#FECFEF', '#A1C4FD'] },
+          { name: 'Rosa', hex: '#FADADD', wallpaper: ['#FF758C', '#FF7EB3', '#8E54E9'] }
+        ],
+        batteryHealth: 99,
+        chargeCycles: 24,
+        aestheticGrade: 'Impecable 10/10 (Equipo de vitrina sin uso en calle)',
+        warranty: '12 meses de garantía certificada iPhone House',
+        specs: {
+          display: '6.1" Super Retina XDR OLED',
+          chip: 'Chip A15 Bionic con GPU de 4 núcleos',
+          camera: 'Cámara dual de 12 MP en diagonal con Modo Cine',
+          extras: 'Batería de larga duración, incluye cable USB-C a Lightning'
+        }
+      },
+      {
+        id: 'ip14-used',
+        model: 'iPhone 14',
+        family: 'iPhone 14',
+        condition: 'usado',
+        conditionLabel: 'Usado',
+        defaultStorage: '128 GB',
+        storages: { '128 GB': 2490000, '256 GB': 2790000 },
+        cardDiscountPercent: 10,
+        colors: [
+          { name: 'Morado', hex: '#C8BFE7', wallpaper: ['#A18CD1', '#FBC2EB', '#667EEA'] },
+          { name: 'Medianoche', hex: '#222428', wallpaper: ['#232526', '#414345', '#3B82F6'] },
+          { name: 'Azul', hex: '#9BB5CE', wallpaper: ['#89F7FE', '#66A6FF', '#E0C3FC'] }
+        ],
+        batteryHealth: 90,
+        chargeCycles: 328,
+        aestheticGrade: 'Grado A+ (Piezas 100% originales Apple verificadas)',
+        warranty: '6 meses de garantía directa iPhone House',
+        specs: {
+          display: '6.1" Super Retina XDR OLED',
+          chip: 'Chip A15 Bionic con GPU de 5 núcleos',
+          camera: 'Sistema avanzado de dos cámaras de 12 MP con Photonic Engine',
+          extras: 'Detección de choques, Modo Acción en video'
+        }
+      },
+      {
+        id: 'ip14pro-exh',
+        model: 'iPhone 14 Pro',
+        family: 'iPhone 14 Pro',
+        condition: 'exhibicion',
+        conditionLabel: 'De exhibición',
+        defaultStorage: '256 GB',
+        storages: { '128 GB': 2990000, '256 GB': 3290000, '512 GB': 3690000 },
+        cardDiscountPercent: 12,
+        colors: [
+          { name: 'Morado Oscuro', hex: '#483D54', wallpaper: ['#2E1A47', '#6B3FA0', '#0F0C29'] },
+          { name: 'Negro Espacial', hex: '#252527', wallpaper: ['#141414', '#3A3A3C', '#0071E3'] },
+          { name: 'Plata', hex: '#E3E4E6', wallpaper: ['#D7D2CC', '#304352', '#FFFFFF'] }
+        ],
+        batteryHealth: 98,
+        chargeCycles: 31,
+        aestheticGrade: 'Impecable 10/10 (Acero inoxidable quirúrgico intacto)',
+        warranty: '12 meses de garantía certificada iPhone House',
+        specs: {
+          display: '6.1" Super Retina XDR con ProMotion 120Hz y Dynamic Island',
+          chip: 'Chip A16 Bionic',
+          camera: 'Sistema Pro de 48 MP + Ultra gran angular + Teleobjetivo 3x',
+          extras: 'Pantalla siempre activa, ProRAW y ProRes'
+        }
+      },
+      {
+        id: 'ip15-used',
+        model: 'iPhone 15',
+        family: 'iPhone 15',
+        condition: 'usado',
+        conditionLabel: 'Usado',
+        defaultStorage: '128 GB',
+        storages: { '128 GB': 2890000, '256 GB': 3190000 },
+        cardDiscountPercent: 10,
+        colors: [
+          { name: 'Rosa', hex: '#F3C6CF', wallpaper: ['#FAD0C4', '#FF9A9E', '#FECFEF'] },
+          { name: 'Negro', hex: '#2B2B2D', wallpaper: ['#2C3E50', '#000000', '#434343'] },
+          { name: 'Azul', hex: '#CFE0EB', wallpaper: ['#A1C4FD', '#C2E9FB', '#E0C3FC'] }
+        ],
+        batteryHealth: 92,
+        chargeCycles: 245,
+        aestheticGrade: 'Grado A+ (Vidrio trasero con infusión de color impecable)',
+        warranty: '6 meses de garantía directa iPhone House',
+        specs: {
+          display: '6.1" Super Retina XDR con Dynamic Island',
+          chip: 'Chip A16 Bionic',
+          camera: 'Cámara principal de 48 MP con teleobjetivo 2x de calidad óptica',
+          extras: 'Conector USB-C, bordes contorneados en aluminio'
+        }
+      },
+      {
+        id: 'ip15pm-new',
+        model: 'iPhone 15 Pro Max',
+        family: 'iPhone 15 Pro Max',
+        condition: 'nuevo',
+        conditionLabel: 'Nuevo',
+        defaultStorage: '256 GB',
+        storages: { '256 GB': 4390000, '512 GB': 4890000, '1 TB': 5490000 },
+        cardDiscountPercent: 10,
+        colors: [
+          { name: 'Titanio Natural', hex: '#BEB8AE', wallpaper: ['#D7D2CC', '#304352', '#1D1D1F'] },
+          { name: 'Titanio Azul', hex: '#2F3B4C', wallpaper: ['#0F2027', '#2C5364', '#1E3A8A'] },
+          { name: 'Titanio Negro', hex: '#262729', wallpaper: ['#000000', '#232526', '#414345'] }
+        ],
+        batteryHealth: 100,
+        chargeCycles: 0,
+        aestheticGrade: 'Nuevo en caja sellada de fábrica Apple',
+        warranty: '1 año de garantía oficial Apple internacional',
+        specs: {
+          display: '6.7" Super Retina XDR ProMotion 120Hz',
+          chip: 'Chip A17 Pro con GPU de 6 núcleos',
+          camera: 'Sistema Pro 48 MP con zoom óptico 5x en Teleobjetivo',
+          extras: 'Diseño de titanio aeroespacial, Botón de Acción, USB-C 3'
+        }
+      },
+      {
+        id: 'ip16-used',
+        model: 'iPhone 16',
+        family: 'iPhone 16',
+        condition: 'usado',
+        conditionLabel: 'Usado',
+        defaultStorage: '256 GB',
+        storages: { '128 GB': 3290000, '256 GB': 3590000 },
+        cardDiscountPercent: 10,
+        colors: [
+          { name: 'Negro', hex: '#222326', wallpaper: ['#0F172A', '#1E3A8A', '#000000'] },
+          { name: 'Ultramar', hex: '#5A73D8', wallpaper: ['#3B82F6', '#6366F1', '#1E1B4B'] },
+          { name: 'Verde Azulado', hex: '#6BA3A1', wallpaper: ['#0D9488', '#5EEAD4', '#134E4A'] }
+        ],
+        batteryHealth: 95,
+        chargeCycles: 148,
+        aestheticGrade: 'Grado A+ (Como nuevo, sin detalles estéticos)',
+        warranty: '6 meses de garantía directa iPhone House',
+        specs: {
+          display: '6.1" Super Retina XDR OLED con Dynamic Island',
+          chip: 'Chip A18 con Apple Intelligence',
+          camera: 'Cámara Fusion de 48 MP + Ultra gran angular con enfoque macro',
+          extras: 'Control de Cámara táctil, Botón de Acción, USB-C'
+        }
+      },
+      {
+        id: 'ip16pm-exh',
+        model: 'iPhone 16 Pro Max',
+        family: 'iPhone 16 Pro Max',
+        condition: 'exhibicion',
+        conditionLabel: 'De exhibición',
+        defaultStorage: '256 GB',
+        storages: { '256 GB': 4990000, '512 GB': 5590000, '1 TB': 6190000 },
+        cardDiscountPercent: 10,
+        colors: [
+          { name: 'Titanio Desierto', hex: '#C6AF97', wallpaper: ['#8B5E34', '#D4A373', '#1C1917'] },
+          { name: 'Titanio Natural', hex: '#C2BDB4', wallpaper: ['#57534E', '#A8A29E', '#1C1917'] },
+          { name: 'Titanio Negro', hex: '#232325', wallpaper: ['#18181B', '#3F3F46', '#09090B'] }
+        ],
+        batteryHealth: 100,
+        chargeCycles: 18,
+        aestheticGrade: 'Impecable 10/10 (Equipo de exhibición Apple Store)',
+        warranty: '12 meses de garantía certificada iPhone House',
+        specs: {
+          display: '6.9" Super Retina XDR ProMotion 120Hz con bordes ultradelgados',
+          chip: 'Chip A18 Pro con motor neuronal de 16 núcleos',
+          camera: 'Cámara Fusion 48 MP + Ultra gran angular 48 MP + Teleobjetivo 5x',
+          extras: 'Grabación 4K Dolby Vision a 120 cps, Control de Cámara'
+        }
+      },
+      {
+        id: 'ip17-used',
+        model: 'iPhone 17',
+        family: 'iPhone 17',
+        condition: 'usado',
+        conditionLabel: 'Usado',
+        defaultStorage: '256 GB',
+        storages: { '256 GB': 4190000, '512 GB': 4690000 },
+        cardDiscountPercent: 10,
+        colors: [
+          { name: 'Azul Cielo', hex: '#C5D9ED', wallpaper: ['#93C5FD', '#DBEAFE', '#1E40AF'] },
+          { name: 'Plata Estelar', hex: '#EAECEF', wallpaper: ['#E2E8F0', '#94A3B8', '#334155'] },
+          { name: 'Grafito', hex: '#323438', wallpaper: ['#1E293B', '#475569', '#0F172A'] }
+        ],
+        batteryHealth: 96,
+        chargeCycles: 92,
+        aestheticGrade: 'Grado A+ (Prácticamente nuevo, sin marcas)',
+        warranty: '6 meses de garantía directa iPhone House',
+        specs: {
+          display: '6.3" Super Retina XDR OLED con ProMotion 120Hz',
+          chip: 'Chip A19 con Apple Intelligence avanzada',
+          camera: 'Sistema dual Fusion de 48 MP + Frontal 24 MP Center Stage',
+          extras: 'Ceramic Shield de nueva generación, carga rápida MagSafe 25W'
+        }
+      },
+      {
+        id: 'ip17pm-new',
+        model: 'iPhone 17 Pro Max',
+        family: 'iPhone 17 Pro Max',
+        condition: 'nuevo',
+        conditionLabel: 'Nuevo',
+        defaultStorage: '256 GB',
+        storages: { '256 GB': 6190000, '512 GB': 6890000, '1 TB': 7490000 },
+        cardDiscountPercent: 12,
+        colors: [
+          { name: 'Titanio Plata', hex: '#E4E6E9', wallpaper: ['#CBD5E1', '#64748B', '#0F172A'] },
+          { name: 'Titanio Oscuro', hex: '#28292D', wallpaper: ['#18181B', '#3F3F46', '#1D4ED8'] }
+        ],
+        batteryHealth: 100,
+        chargeCycles: 0,
+        aestheticGrade: 'Nuevo en caja original sellada de fábrica',
+        warranty: '1 año de garantía oficial Apple',
+        specs: {
+          display: '6.9" Super Retina XDR OLED 3000 nits ProMotion',
+          chip: 'Chip A19 Pro (3 nm de segunda generación)',
+          camera: 'Triple cámara Pro de 48 MP con zoom óptico 6x',
+          extras: '12 GB RAM para Apple Intelligence, Wi-Fi 7'
+        }
+      },
+      {
+        id: 'ip18pm-exh',
+        model: 'iPhone 18 Pro Max',
+        family: 'iPhone 18 Pro Max',
+        condition: 'exhibicion',
+        conditionLabel: 'De exhibición',
+        defaultStorage: '256 GB',
+        storages: { '256 GB': 6790000, '512 GB': 7390000, '1 TB': 7990000 },
+        cardDiscountPercent: 12,
+        colors: [
+          { name: 'Titanio Obsidiana', hex: '#222428', wallpaper: ['#090D16', '#1E3A8A', '#020617'] },
+          { name: 'Titanio Blanco', hex: '#F1F2F4', wallpaper: ['#E2E8F0', '#94A3B8', '#1E293B'] }
+        ],
+        batteryHealth: 100,
+        chargeCycles: 9,
+        aestheticGrade: 'Impecable 10/10 (Unidad de demostración, 9 ciclos)',
+        warranty: '12 meses de garantía certificada iPhone House',
+        specs: {
+          display: '6.9" Tandem OLED ProMotion con Dynamic Island compacta',
+          chip: 'Chip A20 Pro (Arquitectura de 2 nm)',
+          camera: 'Sistema Pro Triple 48 MP con apertura variable y zoom óptico 8x',
+          extras: 'Batería de ultra alta densidad, cuerpo en titanio grado 5'
+        }
+      },
+      {
+        id: 'ip18pm-new',
+        model: 'iPhone 18 Pro Max',
+        family: 'iPhone 18 Pro Max',
+        condition: 'nuevo',
+        conditionLabel: 'Nuevo',
+        defaultStorage: '256 GB',
+        storages: { '256 GB': 7490000, '512 GB': 8190000, '1 TB': 8890000 },
+        cardDiscountPercent: 12,
+        colors: [
+          { name: 'Titanio Obsidiana', hex: '#222428', wallpaper: ['#090D16', '#1E3A8A', '#020617'] },
+          { name: 'Titanio Arena', hex: '#CFC0AE', wallpaper: ['#78350F', '#D97706', '#1C1917'] },
+          { name: 'Titanio Blanco', hex: '#F1F2F4', wallpaper: ['#E2E8F0', '#94A3B8', '#1E293B'] }
+        ],
+        batteryHealth: 100,
+        chargeCycles: 0,
+        aestheticGrade: 'Nuevo sellado de fábrica • Activación desde cero',
+        warranty: '1 año de garantía oficial Apple + Soporte iPhone House',
+        specs: {
+          display: '6.9" Tandem OLED ProMotion 1-120Hz',
+          chip: 'Chip A20 Pro (2 nm) con Neural Engine de nueva generación',
+          camera: 'Sistema Pro Triple 48 MP + Cámara frontal 24 MP bajo pantalla',
+          extras: 'Conectividad satelital, Wi-Fi 7, carga rápida 40W'
+        }
+      }
+    ];
+
+    // Lineup showcase items (iPhone 11 to iPhone 18 Pro Max) for Home horizontal carousel
+    const LINEUP_SHOWCASE = [
+      { name: 'iPhone 11', filterModel: 'iPhone 11', wallpaper: ['#A8D5E5', '#F9C5D1', '#FDE4CF'], frame: '#232325', notch: true },
+      { name: 'iPhone 12', filterModel: 'iPhone 12', wallpaper: ['#0F2027', '#203A43', '#2C5364'], frame: '#1E4D7B', notch: true },
+      { name: 'iPhone 13', filterModel: 'iPhone 13', wallpaper: ['#FF512F', '#DD2476', '#1A2980'], frame: '#276787', notch: true },
+      { name: 'iPhone 14', filterModel: 'iPhone 14', wallpaper: ['#11998E', '#38EF7D', '#1E3A8A'], frame: '#222428', notch: true },
+      { name: 'iPhone 15', filterModel: 'iPhone 15', wallpaper: ['#FAD0C4', '#FF9A9E', '#667EEA'], frame: '#3A3A3C', notch: false },
+      { name: 'iPhone 16', filterModel: 'iPhone 16', wallpaper: ['#6366F1', '#A855F7', '#1E1B4B'], frame: '#5A73D8', notch: false },
+      { name: 'iPhone 17', filterModel: 'iPhone 17', wallpaper: ['#0F172A', '#64748B', '#020617'], frame: '#323438', notch: false },
+      { name: 'iPhone 18 Pro Max', filterModel: 'iPhone 18 Pro Max', wallpaper: ['#78350F', '#D97706', '#1C1917'], frame: '#222428', notch: false }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      currentTab: 'inicio', // 'inicio' | 'usado' | 'exhibicion' | 'nuevo' | 'todos'
+      selectedModels: [],
+      selectedStorages: [],
+      batteryFilter: 'all',
+      maxPrice: 8000000,
+      searchQuery: '',
+      currentOfferSlide: 0,
+      savedReservations: [],
+      modalSelection: {
+        productId: null,
+        storage: null,
+        colorIndex: 0,
+        paymentMethod: 'tarjeta'
+      }
+    };
+
+    // =========================================================================
+    // 3. HELPER FORMATTING & SVG IPHONE RENDERER
+    // =========================================================================
+    function formatCOP(value) {
+      return new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function calculateCardPrice(basePrice, discountPercent) {
+      return Math.round(basePrice * (1 - discountPercent / 100));
+    }
+
+    /**
+     * Generates a crisp, realistic dual-angle iPhone illustration (back camera + front screen)
+     * matching the clean aesthetic of the reference screenshots.
+     */
+    function renderIPhoneIllustration(colorObj, modelName, size = 'md') {
+      const [c1, c2, c3] = colorObj.wallpaper;
+      const bodyColor = colorObj.hex;
+      const isPro = modelName.includes('Pro');
+      const hasDynamicIsland = !['iPhone 11', 'iPhone 12', 'iPhone 13', 'iPhone 14'].includes(modelName);
+      const uid = Math.random().toString(36).substring(2, 8);
+
+      const dimensions = size === 'lg' ? 'w-44 h-52' : 'w-36 h-44';
+
+      return `
+        <div class="relative ${dimensions} mx-auto flex items-center justify-center select-none">
+          <svg viewBox="0 0 180 210" class="w-full h-full drop-shadow-md">
+            <defs>
+              <linearGradient id="screen-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${c1}" />
+                <stop offset="50%" stop-color="${c2}" />
+                <stop offset="100%" stop-color="${c3}" />
+              </linearGradient>
+              <linearGradient id="glass-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.38)" />
+                <stop offset="100%" stop-color="rgba(255,255,255,0.02)" />
+              </linearGradient>
+            </defs>
+
+            <!-- BACK OF IPHONE (Left tilted slightly) -->
+            <g transform="translate(18, 16)">
+              <rect x="0" y="0" width="84" height="174" rx="18" fill="${bodyColor}" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" />
+              <!-- Subtle metallic inner highlight -->
+              <rect x="2" y="2" width="80" height="170" rx="16" fill="url(#glass-${uid})" opacity="0.45" />
+              
+              <!-- Camera Module -->
+              <rect x="8" y="8" width="42" height="44" rx="11" fill="rgba(255,255,255,0.22)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+              ${isPro ? `
+                <!-- Triple Pro Lenses -->
+                <circle cx="20" cy="20" r="7.5" fill="#18181B" stroke="#71717A" stroke-width="1.5" />
+                <circle cx="20" cy="20" r="3" fill="#1E3A8A" />
+                <circle cx="20" cy="40" r="7.5" fill="#18181B" stroke="#71717A" stroke-width="1.5" />
+                <circle cx="20" cy="40" r="3" fill="#1D4ED8" />
+                <circle cx="38" cy="30" r="7.5" fill="#18181B" stroke="#71717A" stroke-width="1.5" />
+                <circle cx="38" cy="30" r="3" fill="#1E40AF" />
+                <circle cx="38" cy="15" r="2.2" fill="#FEF3C7" />
+              ` : `
+                <!-- Dual Lenses -->
+                <circle cx="21" cy="20" r="7.5" fill="#18181B" stroke="#71717A" stroke-width="1.5" />
+                <circle cx="21" cy="20" r="3" fill="#1E3A8A" />
+                <circle cx="36" cy="38" r="7.5" fill="#18181B" stroke="#71717A" stroke-width="1.5" />
+                <circle cx="36" cy="38" r="3" fill="#1D4ED8" />
+                <circle cx="37" cy="17" r="2" fill="#FEF3C7" />
+              `}
+              <!-- Apple Logo Silhouette -->
+              <circle cx="42" cy="92" r="7" fill="rgba(255,255,255,0.25)" />
+            </g>
+
+            <!-- FRONT SCREEN OF IPHONE (Right foreground) -->
+            <g transform="translate(72, 10)">
+              <!-- Outer Bezel -->
+              <rect x="0" y="0" width="90" height="186" rx="20" fill="#141416" stroke="#3F3F46" stroke-width="1.5" />
+              <!-- OLED Display -->
+              <rect x="4" y="4" width="82" height="178" rx="16.5" fill="url(#screen-${uid})" />
+              <!-- Abstract Wallpaper Swirl -->
+              <circle cx="62" cy="68" r="34" fill="rgba(255,255,255,0.22)" />
+              <circle cx="26" cy="132" r="28" fill="rgba(0,0,0,0.18)" />
+              
+              <!-- Dynamic Island or Notch -->
+              ${hasDynamicIsland
+                ? `<rect x="31" y="10" width="28" height="7.5" rx="3.75" fill="#09090B" />`
+                : `<path d="M26 4 h38 v5 a5 5 0 0 1 -5 5 h-28 a5 5 0 0 1 -5 -5 z" fill="#09090B" />`
+              }
+              <!-- Home Indicator Bar -->
+              <rect x="31" y="175" width="28" height="2.5" rx="1.25" fill="rgba(255,255,255,0.75)" />
+            </g>
+          </svg>
+        </div>
+      `;
+    }
+
+    /**
+     * Renders single front-facing phone card for the "Nuestros iPhones" horizontal lineup strip
+     */
+    function renderLineupSinglePhone(item) {
+      const [c1, c2, c3] = item.wallpaper;
+      const uid = Math.random().toString(36).substring(2, 7);
+      return `
+        <svg viewBox="0 0 110 190" class="w-24 sm:w-28 h-40 sm:h-44 mx-auto drop-shadow-sm">
+          <defs>
+            <linearGradient id="lineup-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="55%" stop-color="${c2}" />
+              <stop offset="100%" stop-color="${c3}" />
+            </linearGradient>
+          </defs>
+          <rect x="10" y="6" width="90" height="178" rx="20" fill="#18181B" stroke="${item.frame}" stroke-width="2.5" />
+          <rect x="14.5" y="10.5" width="81" height="169" rx="16" fill="url(#lineup-${uid})" />
+          <ellipse cx="45" cy="75" rx="28" ry="42" fill="rgba(255,255,255,0.25)" />
+          ${item.notch
+            ? `<path d="M35 10.5 h40 v5 a5 5 0 0 1 -5 5 h-30 a5 5 0 0 1 -5 -5 z" fill="#09090B" />`
+            : `<rect x="41" y="16" width="28" height="7" rx="3.5" fill="#09090B" />`
+          }
+          <rect x="41" y="172" width="28" height="2.5" rx="1.25" fill="rgba(255,255,255,0.8)" />
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. PRODUCT CARD COMPONENT (Matches screenshots 2 & 3 + Price/Card Discount)
+    // =========================================================================
+    function createProductCardHTML(product) {
+      const basePrice = product.storages[product.defaultStorage];
+      const cardPrice = calculateCardPrice(basePrice, product.cardDiscountPercent);
+      const primaryColor = product.colors[0];
+
+      // Condition pill badge style
+      let conditionBadgeClass = 'bg-white text-[#1D1D1F] border border-gray-200';
+      if (product.condition === 'nuevo') {
+        conditionBadgeClass = 'bg-[#0071E3]/10 text-[#0071E3] border border-[#0071E3]/20';
+      } else if (product.condition === 'exhibicion') {
+        conditionBadgeClass = 'bg-amber-50 text-amber-800 border border-amber-200';
+      }
+
+      // Battery mini-pill for Used & Exhibition
+      const batteryChip = product.condition !== 'nuevo'
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">
+             🔋 ${product.batteryHealth}%
+           </span>`
+        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-[#0071E3] text-[11px] font-semibold">
+             ✨ Sellado 100%
+           </span>`;
+
+      return `
+        <article onclick="openProductById('${product.id}')" class="apple-card p-5 flex flex-col justify-between cursor-pointer group border border-gray-200/50">
+          <div>
+            <!-- Top Color Dots & Battery Chip -->
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                ${product.colors.map(c => `<span title="${c.name}" class="w-3 h-3 rounded-full border border-black/20" style="background-color:${c.hex}"></span>`).join('')}
+              </div>
+              ${batteryChip}
+            </div>
+
+            <!-- Phone Illustration -->
+            <div class="my-2 transition-transform duration-300 group-hover:scale-105">
+              ${renderIPhoneIllustration(primaryColor, product.model, 'md')}
+            </div>
+
+            <!-- Model Title -->
+            <h3 class="text-center text-lg font-bold text-[#1D1D1F] mt-2">${product.model}</h3>
+
+            <!-- Storage & Condition Pills (Matches reference screenshots) -->
+            <div class="flex items-center justify-center gap-2 mt-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#424245] text-xs font-medium border border-gray-200/80">
+                ${product.defaultStorage}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium ${conditionBadgeClass}">
+                ${product.conditionLabel}
+              </span>
+            </div>
+
+            <!-- Cycles indicator for Used/Exhibition -->
+            ${product.condition !== 'nuevo' ? `
+              <p class="text-center text-[11px] text-[#6E6E73] mt-2">
+                ${product.chargeCycles} ciclos de carga verificados
+              </p>
+            ` : `
+              <p class="text-center text-[11px] text-[#6E6E73] mt-2">
+                0 ciclos • Garantía oficial Apple
+              </p>
+            `}
+          </div>
+
+          <!-- Pricing & Card Discount Section -->
+          <div class="mt-4 pt-3 border-t border-gray-200/70 text-center space-y-1.5">
+            <div class="flex items-center justify-center gap-2">
+              <span class="text-xs text-[#6E6E73] line-through">${formatCOP(basePrice)}</span>
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">
+                -${product.cardDiscountPercent}% Tarjeta
+              </span>
+            </div>
+            <p class="text-xl font-bold text-[#1D1D1F] tracking-tight">${formatCOP(cardPrice)}</p>
+            <p class="text-[11px] text-[#6E6E73]">Pagando con tarjeta crédito/débito</p>
+
+            <button type="button" class="mt-2 w-full py-2.5 px-4 rounded-full bg-[#0071E3] group-hover:bg-[#0077ED] text-white text-sm font-medium transition shadow-2xs cursor-pointer">
+              Consultar y reservar
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & VIEW SWITCHING
+    // =========================================================================
+    function navigateTo(tab, preselectModel = null) {
+      state.currentTab = tab;
+
+      // Update Desktop Nav active states
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isTarget = btn.dataset.tab === tab;
+        const underline = btn.querySelector('.nav-underline');
+        if (isTarget) {
+          btn.classList.remove('text-[#6E6E73]');
+          btn.classList.add('text-[#1D1D1F]', 'font-semibold');
+          if (underline) underline.classList.remove('hidden');
+        } else {
+          btn.classList.add('text-[#6E6E73]');
+          btn.classList.remove('text-[#1D1D1F]', 'font-semibold');
+          if (underline) underline.classList.add('hidden');
+        }
+      });
+
+      // Update Mobile Nav active states
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        const isTarget = btn.dataset.tab === tab;
+        if (isTarget) {
+          btn.classList.remove('bg-[#F5F5F7]', 'text-[#1D1D1F]');
+          btn.classList.add('bg-[#0071E3]', 'text-white');
+        } else {
+          btn.classList.add('bg-[#F5F5F7]', 'text-[#1D1D1F]');
+          btn.classList.remove('bg-[#0071E3]', 'text-white');
+        }
+      });
+
+      const homeView = document.getElementById('view-inicio');
+      const catalogView = document.getElementById('view-catalog');
+
+      if (tab === 'inicio') {
+        homeView.classList.remove('hidden');
+        catalogView.classList.add('hidden');
+      } else {
+        homeView.classList.add('hidden');
+        catalogView.classList.remove('hidden');
+
+        // Configure Catalog Header Title & Subtitle
+        const titleEl = document.getElementById('catalog-title');
+        const subtitleEl = document.getElementById('catalog-subtitle');
+
+        if (tab === 'usado') {
+          titleEl.textContent = 'iPhone usados';
+          subtitleEl.textContent = 'Equipos revisados, con ciclos certificados y excelente salud de batería.';
+        } else if (tab === 'exhibicion') {
+          titleEl.textContent = 'iPhone de exhibición';
+          subtitleEl.textContent = 'Equipos de vitrina en estado estético 10/10 con ciclos mínimos.';
+        } else if (tab === 'nuevo') {
+          titleEl.textContent = 'iPhone nuevos sellados';
+          subtitleEl.textContent = 'Equipos 100% nuevos de fábrica con 0 ciclos y garantía oficial Apple.';
+        } else {
+          titleEl.textContent = 'Todos nuestros iPhones';
+          subtitleEl.textContent = 'Explora desde el iPhone 11 hasta el iPhone 18 Pro Max en todas sus condiciones.';
+        }
+
+        if (preselectModel) {
+          state.selectedModels = [preselectModel];
+          syncSidebarCheckboxes();
+        }
+
+        renderCatalogGrid();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. SIDEBAR FILTERS & SEARCH LOGIC
+    // =========================================================================
+    function buildSidebarModelCheckboxes() {
+      const container = document.getElementById('acc-modelo');
+      container.innerHTML = IPHONE_MODELS_ORDER.map(model => `
+        <label class="flex items-center gap-2.5 text-sm text-[#424245] cursor-pointer hover:text-[#1D1D1F]">
+          <input type="checkbox" value="${model}" onchange="toggleFilterArray('models', this.value)" class="filter-model-cb" />
+          <span>${model}</span>
+        </label>
+      `).join('');
+    }
+
+    function syncSidebarCheckboxes() {
+      document.querySelectorAll('.filter-model-cb').forEach(cb => {
+        cb.checked = state.selectedModels.includes(cb.value);
+      });
+      document.querySelectorAll('.filter-storage-cb').forEach(cb => {
+        cb.checked = state.selectedStorages.includes(cb.value);
+      });
+    }
+
+    function toggleFilterArray(type, value) {
+      const targetArray = type === 'models' ? state.selectedModels : state.selectedStorages;
+      const idx = targetArray.indexOf(value);
+      if (idx > -1) {
+        targetArray.splice(idx, 1);
+      } else {
+        targetArray.push(value);
+      }
+      renderCatalogGrid();
+    }
+
+    function setBatteryFilter(val) {
+      state.batteryFilter = val;
+      renderCatalogGrid();
+    }
+
+    function updatePriceRange(val) {
+      state.maxPrice = Number(val);
+      document.getElementById('price-range-label').textContent = `Hasta ${formatCOP(state.maxPrice)}`;
+      renderCatalogGrid();
+    }
+
+    function resetFilters() {
+      state.selectedModels = [];
+      state.selectedStorages = [];
+      state.batteryFilter = 'all';
+      state.maxPrice = 8000000;
+      state.searchQuery = '';
+
+      document.getElementById('price-range-slider').value = 8000000;
+      document.getElementById('price-range-label').textContent = 'Hasta $8.000.000';
+      document.getElementById('global-search-input').value = '';
+      document.querySelectorAll('input[name="batteryFilter"]')[0].checked = true;
+      syncSidebarCheckboxes();
+      renderCatalogGrid();
+    }
+
+    function toggleAccordion(id) {
+      const panel = document.getElementById(id);
+      const icon = document.getElementById('icon-' + id);
+      panel.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function toggleMobileFilters() {
+      const sidebar = document.getElementById('catalog-sidebar');
+      const arrow = document.getElementById('mobile-filter-arrow');
+      sidebar.classList.toggle('hidden');
+      arrow.textContent = sidebar.classList.contains('hidden') ? '▼' : '▲';
+    }
+
+    function toggleSearchBar() {
+      const bar = document.getElementById('search-bar-container');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('global-search-input').focus();
+      }
+    }
+
+    function handleSearchInput(query) {
+      state.searchQuery = query.trim().toLowerCase();
+      if (state.currentTab === 'inicio' && state.searchQuery.length > 0) {
+        navigateTo('todos');
+      } else if (state.currentTab !== 'inicio') {
+        renderCatalogGrid();
+      }
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('catalog-products-grid');
+      const emptyState = document.getElementById('catalog-empty-state');
+      const countLabel = document.getElementById('catalog-count');
+      const sortBy = document.getElementById('sort-select').value;
+
+      let filtered = PRODUCTS.filter(p => {
+        // Tab condition filter
+        if (state.currentTab !== 'todos' && p.condition !== state.currentTab) return false;
+
+        // Model filter
+        if (state.selectedModels.length > 0 && !state.selectedModels.includes(p.model)) return false;
+
+        // Storage filter
+        if (state.selectedStorages.length > 0) {
+          const availableStorages = Object.keys(p.storages);
+          const hasMatch = state.selectedStorages.some(s => availableStorages.includes(s));
+          if (!hasMatch) return false;
+        }
+
+        // Battery filter
+        if (state.batteryFilter === '100' && p.batteryHealth < 100) return false;
+        if (state.batteryFilter === '90' && p.batteryHealth < 90) return false;
+        if (state.batteryFilter === '85' && p.batteryHealth < 85) return false;
+
+        // Max price filter (based on discounted card price)
+        const price = calculateCardPrice(p.storages[p.defaultStorage], p.cardDiscountPercent);
+        if (price > state.maxPrice) return false;
+
+        // Search query filter
+        if (state.searchQuery) {
+          const searchable = `${p.model} ${p.conditionLabel} ${Object.keys(p.storages).join(' ')}`.toLowerCase();
+          if (!searchable.includes(state.searchQuery)) return false;
+        }
+
+        return true;
+      });
+
+      // Sorting
+      if (sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.storages[a.defaultStorage] - b.storages[b.defaultStorage]);
+      } else if (sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.storages[b.defaultStorage] - a.storages[a.defaultStorage]);
+      } else if (sortBy === 'battery-desc') {
+        filtered.sort((a, b) => b.batteryHealth - a.batteryHealth);
+      }
+
+      countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'equipo disponible' : 'equipos disponibles'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(p => createProductCardHTML(p)).join('');
+      }
+    }
+
+    // =========================================================================
+    // 7. OFFERS CAROUSEL & HOME LINEUP RENDERING
+    // =========================================================================
+    let offerAutoplayInterval = null;
+
+    function updateOfferCarousel() {
+      const track = document.getElementById('offers-track');
+      track.style.transform = `translateX(-${state.currentOfferSlide * 100}%)`;
+
+      document.querySelectorAll('.offer-dot').forEach((dot, index) => {
+        if (index === state.currentOfferSlide) {
+          dot.classList.remove('w-2', 'bg-gray-300');
+          dot.classList.add('w-6', 'bg-[#0071E3]');
+        } else {
+          dot.classList.add('w-2', 'bg-gray-300');
+          dot.classList.remove('w-6', 'bg-[#0071E3]');
+        }
+      });
+    }
+
+    function nextOfferSlide() {
+      state.currentOfferSlide = (state.currentOfferSlide + 1) % 3;
+      updateOfferCarousel();
+      resetOfferAutoplay();
+    }
+
+    function prevOfferSlide() {
+      state.currentOfferSlide = (state.currentOfferSlide - 1 + 3) % 3;
+      updateOfferCarousel();
+      resetOfferAutoplay();
+    }
+
+    function goToOfferSlide(index) {
+      state.currentOfferSlide = index;
+      updateOfferCarousel();
+      resetOfferAutoplay();
+    }
+
+    function resetOfferAutoplay() {
+      clearInterval(offerAutoplayInterval);
+      offerAutoplayInterval = setInterval(() => {
+        state.currentOfferSlide = (state.currentOfferSlide + 1) % 3;
+        updateOfferCarousel();
+      }, 6500);
+    }
+
+    function scrollLineup(amount) {
+      const container = document.getElementById('lineup-carousel');
+      container.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    function renderHomeSections() {
+      // 1. Render Offer Slide Graphics
+      document.getElementById('offer-graphic-1').innerHTML = renderIPhoneIllustration(PRODUCTS.find(p => p.id === 'ip18pm-new').colors[0], 'iPhone 18 Pro Max', 'lg');
+      document.getElementById('offer-graphic-2').innerHTML = renderIPhoneIllustration(PRODUCTS.find(p => p.id === 'ip16pm-exh').colors[0], 'iPhone 16 Pro Max', 'lg');
+      document.getElementById('offer-graphic-3').innerHTML = renderIPhoneIllustration(PRODUCTS.find(p => p.id === 'ip14-used').colors[0], 'iPhone 14', 'lg');
+
+      // 2. Render "Nuestros iPhones" horizontal strip (11 to 18 Pro Max)
+      const lineupContainer = document.getElementById('lineup-carousel');
+      lineupContainer.innerHTML = LINEUP_SHOWCASE.map(item => `
+        <button onclick="navigateTo('todos', '${item.filterModel}')"
+                class="shrink-0 w-[138px] sm:w-[152px] bg-[#F5F5F7] hover:bg-[#EBEBEF] rounded-[22px] p-4 flex flex-col items-center justify-between transition hover:-translate-y-1 cursor-pointer border border-gray-200/50">
+          ${renderLineupSinglePhone(item)}
+          <span class="mt-3 text-xs sm:text-sm font-semibold text-[#1D1D1F] text-center">${item.name}</span>
+        </button>
+      `).join('');
+
+      // 3. Render Featured Grid on Home (Selection across conditions & models)
+      const featuredIds = ['ip13-exh', 'ip15-used', 'ip16pm-exh', 'ip18pm-new', 'ip11-used', 'ip14pro-exh', 'ip17-used', 'ip15pm-new'];
+      const featuredProducts = featuredIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      document.getElementById('home-featured-grid').innerHTML = featuredProducts.map(p => createProductCardHTML(p)).join('');
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE PRODUCT DETAIL MODAL & CUSTOMER ORDER FORM
+    // =========================================================================
+    function openProductById(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      state.modalSelection = {
+        productId: product.id,
+        storage: product.defaultStorage,
+        colorIndex: 0,
+        paymentMethod: 'tarjeta'
+      };
+
+      renderProductModalContent();
+      document.getElementById('product-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function selectModalStorage(storage) {
+      state.modalSelection.storage = storage;
+      renderProductModalContent();
+    }
+
+    function selectModalColor(index) {
+      state.modalSelection.colorIndex = index;
+      renderProductModalContent();
+    }
+
+    function selectModalPayment(method) {
+      state.modalSelection.paymentMethod = method;
+      renderProductModalContent();
+    }
+
+    function renderProductModalContent() {
+      const product = PRODUCTS.find(p => p.id === state.modalSelection.productId);
+      if (!product) return;
+
+      const selectedStorage = state.modalSelection.storage;
+      const selectedColor = product.colors[state.modalSelection.colorIndex];
+      const basePrice = product.storages[selectedStorage];
+      const cardPrice = calculateCardPrice(basePrice, product.cardDiscountPercent);
+      const savings = basePrice - cardPrice;
+      const finalPrice = state.modalSelection.paymentMethod === 'tarjeta' ? cardPrice : basePrice;
+
+      // Dynamic Condition Block (Used vs Exhibition vs New)
+      let conditionDetailHTML = '';
+
+      if (product.condition === 'usado') {
+        const batteryBarColor = product.batteryHealth >= 90 ? 'bg-emerald-500' : 'bg-amber-500';
+        conditionDetailHTML = `
+          <div class="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Diagnóstico de Equipo Usado</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-200/70 text-amber-950 text-xs font-semibold">Certificado 45 puntos</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <!-- Battery Health Percentage -->
+              <div class="bg-white rounded-xl p-3 border border-amber-100">
+                <p class="text-[11px] text-[#6E6E73] font-medium">Vida útil de batería</p>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                  <span class="text-2xl font-bold text-[#1D1D1F]">${product.batteryHealth}%</span>
+                  <span class="text-[11px] text-emerald-700 font-semibold">Óptima</span>
+                </div>
+                <div class="w-full h-2 bg-gray-100 rounded-full mt-2 overflow-hidden">
+                  <div class="h-full ${batteryBarColor} rounded-full" style="width: ${product.batteryHealth}%"></div>
+                </div>
+              </div>
+
+              <!-- Charge Cycles -->
+              <div class="bg-white rounded-xl p-3 border border-amber-100">
+                <p class="text-[11px] text-[#6E6E73] font-medium">Ciclos de carga</p>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                  <span class="text-2xl font-bold text-[#1D1D1F]">${product.chargeCycles}</span>
+                  <span class="text-[11px] text-[#6E6E73]">ciclos</span>
+                </div>
+                <p class="text-[11px] text-[#6E6E73] mt-1.5">Batería original Apple sin cambios</p>
+              </div>
+            </div>
+
+            <div class="text-xs text-[#424245] space-y-1 pt-1">
+              <p><strong>Estado estético:</strong> ${product.aestheticGrade}</p>
+              <p><strong>Garantía incluida:</strong> ${product.warranty}</p>
+            </div>
+          </div>
+        `;
+      } else if (product.condition === 'exhibicion') {
+        conditionDetailHTML = `
+          <div class="rounded-2xl bg-blue-50/70 border border-blue-200/80 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0071E3]">Diagnóstico Equipo De Exhibición</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#0071E3]/15 text-[#0071E3] text-xs font-semibold">Vitrina 10/10</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white rounded-xl p-3 border border-blue-100">
+                <p class="text-[11px] text-[#6E6E73] font-medium">Salud de batería</p>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                  <span class="text-2xl font-bold text-[#1D1D1F]">${product.batteryHealth}%</span>
+                  <span class="text-[11px] text-emerald-700 font-semibold">Como nueva</span>
+                </div>
+                <div class="w-full h-2 bg-gray-100 rounded-full mt-2 overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full" style="width: ${product.batteryHealth}%"></div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-3 border border-blue-100">
+                <p class="text-[11px] text-[#6E6E73] font-medium">Ciclos de vitrina</p>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                  <span class="text-2xl font-bold text-[#1D1D1F]">${product.chargeCycles}</span>
+                  <span class="text-[11px] text-[#6E6E73]">ciclos</span>
+                </div>
+                <p class="text-[11px] text-[#6E6E73] mt-1.5">Uso mínimo en demostración</p>
+              </div>
+            </div>
+
+            <div class="text-xs text-[#424245] space-y-1 pt-1">
+              <p><strong>Estado estético:</strong> ${product.aestheticGrade}</p>
+              <p><strong>Garantía incluida:</strong> ${product.warranty}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        conditionDetailHTML = `
+          <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Equipo Nuevo Sellado de Fábrica</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-200/70 text-emerald-950 text-xs font-semibold">100% Original</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white rounded-xl p-3 border border-emerald-100">
+                <p class="text-[11px] text-[#6E6E73] font-medium">Capacidad de batería</p>
+                <p class="text-2xl font-bold text-[#1D1D1F] mt-0.5">100%</p>
+                <p class="text-[11px] text-emerald-700 font-medium mt-1">Sin estrenar</p>
+              </div>
+
+              <div class="bg-white rounded-xl p-3 border border-emerald-100">
+                <p class="text-[11px] text-[#6E6E73] font-medium">Ciclos de carga</p>
+                <p class="text-2xl font-bold text-[#1D1D1F] mt-0.5">0 ciclos</p>
+                <p class="text-[11px] text-[#6E6E73] mt-1">Activación desde cero</p>
+              </div>
+            </div>
+
+            <div class="text-xs text-[#424245] space-y-1 pt-1">
+              <p><strong>Presentación:</strong> ${product.aestheticGrade}</p>
+              <p><strong>Garantía incluida:</strong> ${product.warranty}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      const modalBody = document.getElementById('product-modal-body');
+      modalBody.innerHTML = `
+        <div id="modal-detail-and-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- LEFT COLUMN: VISUAL, SPECS & BATTERY/CYCLES INFO -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="bg-[#F5F5F7] rounded-[24px] p-6 text-center relative">
+              <span class="inline-block px-3 py-1 rounded-full bg-white text-xs font-semibold text-[#1D1D1F] shadow-2xs mb-2">
+                ${product.conditionLabel} • ${selectedStorage}
+              </span>
+              ${renderIPhoneIllustration(selectedColor, product.model, 'lg')}
+              <p class="text-xs font-medium text-[#6E6E73] mt-2">Color seleccionado: <strong class="text-[#1D1D1F]">${selectedColor.name}</strong></p>
+            </div>
+
+            <!-- Dynamic Battery / Cycles / Condition Box -->
+            ${conditionDetailHTML}
+
+            <!-- Technical Specs -->
+            <div class="bg-[#F5F5F7] rounded-2xl p-4 space-y-2 text-xs text-[#424245]">
+              <p class="font-bold text-[#1D1D1F] text-sm mb-1">Especificaciones técnicas</p>
+              <p>• <strong>Pantalla:</strong> ${product.specs.display}</p>
+              <p>• <strong>Procesador:</strong> ${product.specs.chip}</p>
+              <p>• <strong>Cámaras:</strong> ${product.specs.camera}</p>
+              <p>• <strong>Destacado:</strong> ${product.specs.extras}</p>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: CONFIGURATION, PRICE/CARD DISCOUNT & CUSTOMER DATA FORM -->
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-[#1D1D1F]">${product.model}</h2>
+              <p class="text-sm text-[#6E6E73] mt-0.5">Personaliza capacidad, color y completa tus datos para apartarlo.</p>
+            </div>
+
+            <!-- Storage Selector -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">1. Elige la capacidad</label>
+              <div class="flex flex-wrap gap-2">
+                ${Object.keys(product.storages).map(st => {
+                  const active = st === selectedStorage;
+                  return `
+                    <button type="button" onclick="selectModalStorage('${st}')"
+                            class="px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${active ? 'border-[#0071E3] bg-[#0071E3]/10 text-[#0071E3]' : 'border-gray-200 bg-white text-[#1D1D1F] hover:border-gray-400'}">
+                      ${st}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Color Selector -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">2. Elige el color</label>
+              <div class="flex flex-wrap gap-2.5">
+                ${product.colors.map((c, idx) => {
+                  const active = idx === state.modalSelection.colorIndex;
+                  return `
+                    <button type="button" onclick="selectModalColor(${idx})"
+                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${active ? 'border-[#0071E3] bg-[#0071E3]/10 text-[#1D1D1F] font-semibold' : 'border-gray-200 bg-white text-[#424245]'}">
+                      <span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background-color:${c.hex}"></span>
+                      <span>${c.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Price & Card Discount Box -->
+            <div class="rounded-2xl bg-[#F5F5F7] p-4 border border-gray-200/80 space-y-2">
+              <div class="flex items-center justify-between text-xs text-[#6E6E73]">
+                <span>Precio regular de lista:</span>
+                <span class="line-through font-medium">${formatCOP(basePrice)}</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-emerald-700 font-semibold">
+                <span>Descuento pagando con tarjeta (${product.cardDiscountPercent}% OFF):</span>
+                <span>-${formatCOP(savings)}</span>
+              </div>
+              <div class="border-t border-gray-200 pt-2 flex items-baseline justify-between">
+                <span class="text-sm font-semibold text-[#1D1D1F]">Total a pagar:</span>
+                <div class="text-right">
+                  <span class="text-2xl font-bold text-[#0071E3]">${formatCOP(finalPrice)}</span>
+                  <p class="text-[11px] text-[#6E6E73]">
+                    ${state.modalSelection.paymentMethod === 'tarjeta'
+                      ? `O hasta 12 cuotas de ${formatCOP(Math.round(finalPrice / 12))} sin interés`
+                      : 'Precio regular para transferencia o contraentrega'}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CUSTOMER ORDER / RESERVATION FORM -->
+            <form onsubmit="submitCustomerOrder(event)" class="space-y-3.5 pt-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#1D1D1F]">3. Tus datos para reservar este iPhone</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-[#424245] mb-1">Nombre completo *</label>
+                  <input type="text" id="cust-name" required placeholder="Ej. Carlos Mendoza"
+                         class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#0071E3]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#424245] mb-1">Celular / WhatsApp *</label>
+                  <input type="tel" id="cust-phone" required placeholder="Ej. 300 456 7890"
+                         class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#0071E3]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-[#424245] mb-1">Correo electrónico *</label>
+                  <input type="email" id="cust-email" required placeholder="correo@ejemplo.com"
+                         class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#0071E3]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#424245] mb-1">Ciudad de envío *</label>
+                  <select id="cust-city" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#0071E3]">
+                    <option value="Bucaramanga">Bucaramanga</option>
+                    <option value="Bogotá">Bogotá</option>
+                    <option value="Medellín">Medellín</option>
+                    <option value="Cali">Cali</option>
+                    <option value="Barranquilla">Barranquilla</option>
+                    <option value="Otra ciudad de Colombia">Otra ciudad de Colombia</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-[#424245] mb-1">Método de pago</label>
+                <select id="cust-payment" onchange="selectModalPayment(this.value)"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#0071E3]">
+                  <option value="tarjeta" ${state.modalSelection.paymentMethod === 'tarjeta' ? 'selected' : ''}>
+                    Tarjeta Crédito / Débito (${product.cardDiscountPercent}% de descuento aplicado)
+                  </option>
+                  <option value="transferencia" ${state.modalSelection.paymentMethod === 'transferencia' ? 'selected' : ''}>
+                    Transferencia Bancolombia / Nequi
+                  </option>
+                  <option value="contraentrega" ${state.modalSelection.paymentMethod === 'contraentrega' ? 'selected' : ''}>
+                    Pago contraentrega (En ciudades principales)
+                  </option>
+                </select>
+              </div>
+
+              <label class="flex items-center gap-2 text-xs text-[#424245] cursor-pointer pt-1">
+                <input type="checkbox" id="cust-tradein" />
+                <span>Quiero entregar mi iPhone actual en parte de pago (Plan Retoma)</span>
+              </label>
+
+              <button type="submit"
+                      class="w-full py-3.5 px-6 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm sm:text-base font-semibold transition shadow-md cursor-pointer">
+                Confirmar solicitud de compra • ${formatCOP(finalPrice)}
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitCustomerOrder(event) {
+      event.preventDefault();
+
+      const product = PRODUCTS.find(p => p.id === state.modalSelection.productId);
+      const storage = state.modalSelection.storage;
+      const color = product.colors[state.modalSelection.colorIndex].name;
+      const paymentMethod = document.getElementById('cust-payment').value;
+      const basePrice = product.storages[storage];
+      const finalPrice = paymentMethod === 'tarjeta'
+        ? calculateCardPrice(basePrice, product.cardDiscountPercent)
+        : basePrice;
+
+      const customerName = document.getElementById('cust-name').value.trim();
+      const customerPhone = document.getElementById('cust-phone').value.trim();
+      const customerEmail = document.getElementById('cust-email').value.trim();
+      const customerCity = document.getElementById('cust-city').value;
+      const tradeIn = document.getElementById('cust-tradein').checked;
+
+      const orderNumber = 'IH-' + Math.floor(100000 + Math.random() * 900000);
+
+      const reservation = {
+        orderNumber,
+        model: product.model,
+        condition: product.conditionLabel,
+        storage,
+        color,
+        batteryHealth: product.batteryHealth,
+        chargeCycles: product.chargeCycles,
+        finalPrice,
+        paymentMethod,
+        customerName,
+        customerPhone,
+        customerCity
+      };
+
+      state.savedReservations.push(reservation);
+      updateCartBadge();
+
+      // WhatsApp prefilled summary link
+      const waMessage = encodeURIComponent(
+        `Hola iPhone House! Acabo de generar la reserva *${orderNumber}*:\n` +
+        `• Equipo: *${product.model}* (${product.conditionLabel})\n` +
+        `• Capacidad/Color: ${storage} - ${color}\n` +
+        `• Batería/Ciclos: ${product.batteryHealth}% (${product.chargeCycles} ciclos)\n` +
+        `• Valor: *${formatCOP(finalPrice)}* (${paymentMethod === 'tarjeta' ? 'Con descuento tarjeta' : paymentMethod})\n` +
+        `• Cliente: ${customerName} (${customerCity})`
+      );
+
+      const modalBody = document.getElementById('product-modal-body');
+      modalBody.innerHTML = `
+        <div class="max-w-xl mx-auto text-center py-6 space-y-5">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+
+          <div class="space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0071E3]">Orden registrada: ${orderNumber}</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-[#1D1D1F]">¡Gracias, ${customerName}!</h3>
+            <p class="text-sm text-[#6E6E73]">Hemos apartado tu equipo y un asesor de iPhone House te contactará al <strong>${customerPhone}</strong> en minutos.</p>
+          </div>
+
+          <div class="bg-[#F5F5F7] rounded-2xl p-5 text-left text-xs sm:text-sm space-y-2 border border-gray-200/80">
+            <div class="flex justify-between"><span class="text-[#6E6E73]">Equipo:</span><span class="font-semibold text-[#1D1D1F]">${product.model} (${product.conditionLabel})</span></div>
+            <div class="flex justify-between"><span class="text-[#6E6E73]">Capacidad y color:</span><span class="font-medium text-[#1D1D1F]">${storage} • ${color}</span></div>
+            <div class="flex justify-between"><span class="text-[#6E6E73]">Batería y ciclos:</span><span class="font-medium text-emerald-700">${product.batteryHealth}% (${product.chargeCycles} ciclos)</span></div>
+            <div class="flex justify-between"><span class="text-[#6E6E73]">Ciudad de envío:</span><span class="font-medium text-[#1D1D1F]">${customerCity}</span></div>
+            <div class="flex justify-between"><span class="text-[#6E6E73]">Plan Retoma:</span><span class="font-medium text-[#1D1D1F]">${tradeIn ? 'Sí, cotizar mi iPhone actual' : 'No'}</span></div>
+            <div class="border-t border-gray-200 pt-2 flex justify-between text-base font-bold">
+              <span>Total acordado:</span>
+              <span class="text-[#0071E3]">${formatCOP(finalPrice)}</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <a href="https://wa.me/573001234567?text=${waMessage}" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white text-sm font-semibold transition shadow-sm">
+              <span>Enviar resumen por WhatsApp</span>
+            </a>
+            <button onclick="closeProductModal()"
+                    class="w-full sm:w-auto px-6 py-3 rounded-full bg-[#F5F5F7] hover:bg-gray-200 text-[#1D1D1F] text-sm font-semibold transition cursor-pointer">
+              Volver a la tienda
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. SAVED RESERVATIONS CART MODAL
+    // =========================================================================
+    function updateCartBadge() {
+      const badge = document.getElementById('cart-badge');
+      if (state.savedReservations.length > 0) {
+        badge.textContent = state.savedReservations.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openSavedCartModal() {
+      const container = document.getElementById('cart-items-container');
+      if (state.savedReservations.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 space-y-2">
+            <p class="text-sm font-medium text-[#1D1D1F]">Aún no has apartado ningún iPhone</p>
+            <p class="text-xs text-[#6E6E73]">Selecciona cualquier modelo del catálogo para ver su estado de batería y reservarlo.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.savedReservations.map(r => `
+          <div class="p-3.5 rounded-2xl bg-[#F5F5F7] flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-[#0071E3]">${r.orderNumber}</span>
+              <p class="text-sm font-bold text-[#1D1D1F]">${r.model} • ${r.storage}</p>
+              <p class="text-xs text-[#6E6E73]">${r.condition} • Batería ${r.batteryHealth}% (${r.chargeCycles} ciclos)</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-bold text-[#1D1D1F]">${formatCOP(r.finalPrice)}</p>
+              <p class="text-[11px] text-emerald-700 font-medium">Reservado</p>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('cart-modal').classList.remove('hidden');
+    }
+
+    function closeSavedCartModal() {
+      document.getElementById('cart-modal').classList.add('hidden');
+    }
+
+    // Close modals when clicking outside panel
+    window.addEventListener('click', (e) => {
+      const productModal = document.getElementById('product-modal');
+      const cartModal = document.getElementById('cart-modal');
+      if (e.target === productModal) closeProductModal();
+      if (e.target === cartModal) closeSavedCartModal();
+    });
+
+    // =========================================================================
+    // 10. INITIALIZE APP ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      buildSidebarModelCheckboxes();
+      renderHomeSections();
+      resetOfferAutoplay();
+    };
+  </script>
+</body>
+</html>
